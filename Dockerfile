@@ -1,7 +1,7 @@
 FROM php:8.3-apache
 
-ENV DOWNLOAD_URL=https://download.limesurvey.org/latest-master/limesurvey7.13.1+261203.zip
-ENV DOWNLOAD_SHA256=5b7985ce0f74921d65ec1f32cfb3b7f641c1b8f83579631e8bdbcd57c0ee6f76
+ENV DOWNLOAD_URL=https://download.limesurvey.org/latest-master/limesurvey7.14.0+261208.zip
+ENV DOWNLOAD_SHA256=78cacee0820f722f4b86f55d87fca0d5a2eaf518aa75710bc219f339c6850324
 
 #Need sury repo for libc-client-dev
 RUN curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb \
