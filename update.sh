@@ -23,7 +23,7 @@ rm $VERSION.zip
 
 
 #local build first for testing
-docker pull php:8.3-apache
+docker pull php:8.4-apache
 docker build . --no-cache --load -t adamzammit/limesurvey:$VERSION
 
 docker compose down
