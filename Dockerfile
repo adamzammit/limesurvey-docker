@@ -1,7 +1,7 @@
-FROM php:8.3-apache
+FROM php:8.4-apache
 
-ENV DOWNLOAD_URL=https://download.limesurvey.org/latest-master/limesurvey7.14.0+261208.zip
-ENV DOWNLOAD_SHA256=78cacee0820f722f4b86f55d87fca0d5a2eaf518aa75710bc219f339c6850324
+ENV DOWNLOAD_URL=https://download.limesurvey.org/latest-master/limesurvey7.15.0+261215.zip
+ENV DOWNLOAD_SHA256=01fc137f80384a938ad882cb75e91d1d7f9e9670346fc14cad78e25570526712
 
 #Need sury repo for libc-client-dev
 RUN curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb \
@@ -14,10 +14,9 @@ RUN apt-get update && apt-get install -y unzip libc-client-dev libfreetype6-dev 
     && docker-php-ext-install gd mysqli mbstring pdo pdo_mysql pdo_pgsql opcache zip iconv tidy sodium \
     && docker-php-ext-configure ldap --with-libdir=lib/$(gcc -dumpmachine)/ \
     && docker-php-ext-install ldap \
-    && docker-php-ext-configure imap --with-imap-ssl --with-kerberos \
-    && docker-php-ext-install imap \
-    && pecl install mcrypt-1.0.7 \
-    && pecl install redis-6.1.0 \
+    && pecl install mcrypt-1.0.9 \
+    && pecl install imap-1.0.3 \
+    && pecl install redis-6.3.0 \
     && docker-php-ext-enable mcrypt \
     && docker-php-ext-enable redis
 
