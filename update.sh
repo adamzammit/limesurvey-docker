@@ -41,7 +41,9 @@ docker compose down
 
 if [ "$status" == "success" ] && [ "$status2" == "success" ]; then
 
-    docker buildx build --no-cache --pull --push --platform linux/amd64,linux/arm64,linux/arm/v7 -t adamzammit/limesurvey:$VERSION -t adamzammit/limesurvey:latest -t acspri/limesurvey:$VERSION -t acspri/limesurvey:latest .
+    docker buildx build --no-cache --pull --push --platform linux/amd64 -t adamzammit/limesurvey:$VERSION -t adamzammit/limesurvey:latest -t acspri/limesurvey:$VERSION -t acspri/limesurvey:latest .
+    docker buildx build --no-cache --platform linux/arm64,linux/arm/v7 -t adamzammit/limesurvey:$VERSION -t adamzammit/limesurvey:latest -t acspri/limesurvey:$VERSION -t acspri/limesurvey:latest .
+    docker buildx build --pull --push --platform linux/amd64,linux/arm64,linux/arm/v7 -t adamzammit/limesurvey:$VERSION -t adamzammit/limesurvey:latest -t acspri/limesurvey:$VERSION -t acspri/limesurvey:latest .
 
     git add Dockerfile docker-compose.yml
 
